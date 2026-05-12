@@ -27,6 +27,9 @@ type SocialLink = {
   link: string
 }
 
+// Central placeholder content for the home page.
+// Keep the original Nim content for now; update these values when replacing
+// the template with the final profile, selected work, notes, and contact copy.
 export const PROJECTS: Project[] = [
   {
     name: 'Motion Primitives Pro',
@@ -97,7 +100,8 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     title: 'How to Export Metadata from MDX for Next.js SEO',
-    description: 'A guide on exporting metadata from MDX files to leverage Next.js SEO features.',
+    description:
+      'A guide on exporting metadata from MDX files to leverage Next.js SEO features.',
     link: '/blog/example-mdx-metadata',
     uid: 'blog-4',
   },
