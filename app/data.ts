@@ -11,7 +11,7 @@ type WorkExperience = {
   title: string
   start: string
   end: string
-  link: string
+  link?: string
   id: string
 }
 
@@ -27,23 +27,23 @@ type SocialLink = {
   link: string
 }
 
-// Central placeholder content for the home page.
-// Keep the original Nim content for now; update these values when replacing
-// the template with the final profile, selected work, notes, and contact copy.
+// Central content for the home page. Update these values when editing selected
+// work, experience, notes, and contact links.
 export const PROJECTS: Project[] = [
   {
-    name: 'Motion Primitives Pro',
+    name: 'High-Volume Automotive Content Adaptation',
     description:
-      'Advanced components and templates to craft beautiful websites.',
-    link: 'https://pro.motion-primitives.com/',
+      'Ongoing project management for high-volume content adaptation across automotive campaigns, publications, markets and stakeholder groups.',
+    link: '/projects/high-volume-automotive-content-adaptation',
     video:
       'https://res.cloudinary.com/read-cv/video/upload/t_v_b/v1/1/profileItems/W2azTw5BVbMXfj7F53G92hMVIn32/newProfileItem/d898be8a-7037-4c71-af0c-8997239b050d.mp4?_a=DATAdtAAZAA0',
     id: 'project1',
   },
   {
-    name: 'Motion Primitives',
-    description: 'UI kit to make beautiful, animated interfaces.',
-    link: 'https://motion-primitives.com/',
+    name: 'HTML5 Campaign Production',
+    description:
+      'Technical project management for an HTML5 animated banner campaign, covering quoting, briefing, design coordination, ad server requirements and stakeholder alignment.',
+    link: '/projects/html5-campaign-production',
     video:
       'https://res.cloudinary.com/read-cv/video/upload/t_v_b/v1/1/profileItems/W2azTw5BVbMXfj7F53G92hMVIn32/XSfIvT7BUWbPRXhrbLed/ee6871c9-8400-49d2-8be9-e32675eabf7e.mp4?_a=DATAdtAAZAA0',
     id: 'project2',
@@ -52,78 +52,65 @@ export const PROJECTS: Project[] = [
 
 export const WORK_EXPERIENCE: WorkExperience[] = [
   {
-    company: 'Reglazed Studio',
-    title: 'CEO',
-    start: '2024',
+    company: 'Plan.Net CreativeNest South Africa',
+    title: 'Project Manager',
+    start: 'Mar 2026',
     end: 'Present',
-    link: 'https://ibelick.com',
+    link: 'https://www.house-of-communication.com/de/en.html',
     id: 'work1',
   },
   {
-    company: 'Freelance',
-    title: 'Design Engineer',
-    start: '2022',
-    end: '2024',
-    link: 'https://ibelick.com',
+    company: 'MakeReign',
+    title: 'Intermediate Project Manager',
+    start: 'Feb 2026',
+    end: 'Mar 2026',
+    link: 'https://www.makereign.com/',
     id: 'work2',
   },
   {
-    company: 'Freelance',
-    title: 'Front-end Developer',
-    start: '2017',
-    end: 'Present',
-    link: 'https://ibelick.com',
+    company: 'MakeReign',
+    title: 'Junior Project Manager',
+    start: 'Aug 2024',
+    end: 'Jan 2026',
+    link: 'https://www.makereign.com/',
     id: 'work3',
+  },
+  {
+    company: 'MakeReign',
+    title: 'Graduate Programme | Project Manager',
+    start: 'Jan 2024',
+    end: 'Jul 2024',
+    link: 'https://www.makereign.com/',
+    id: 'work4',
+  },
+  {
+    company: 'Franc',
+    title: 'Customer Success Intern',
+    start: 'Aug 2023',
+    end: 'Jan 2024',
+    id: 'work5',
   },
 ]
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    title: 'Exploring the Intersection of Design, AI, and Design Engineering',
-    description: 'How AI is changing the way we design',
-    link: '/blog/exploring-the-intersection-of-design-ai-and-design-engineering',
-    uid: 'blog-1',
-  },
-  {
-    title: 'Why I left my job to start my own company',
+    title: 'First note coming soon',
     description:
-      'A deep dive into my decision to leave my job and start my own company',
-    link: '/blog/exploring-the-intersection-of-design-ai-and-design-engineering',
-    uid: 'blog-2',
-  },
-  {
-    title: 'What I learned from my first year of freelancing',
-    description:
-      'A look back at my first year of freelancing and what I learned',
-    link: '/blog/exploring-the-intersection-of-design-ai-and-design-engineering',
-    uid: 'blog-3',
-  },
-  {
-    title: 'How to Export Metadata from MDX for Next.js SEO',
-    description:
-      'A guide on exporting metadata from MDX files to leverage Next.js SEO features.',
-    link: '/blog/example-mdx-metadata',
-    uid: 'blog-4',
+      'Short notes on project management, delivery, operations and the way I think about work.',
+    link: '/blog/first-note-coming-soon',
+    uid: 'note-1',
   },
 ]
+
+export const EMAIL = 'mbasasishuba2@gmail.com'
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {
-    label: 'Github',
-    link: 'https://github.com/ibelick',
-  },
-  {
-    label: 'Twitter',
-    link: 'https://twitter.com/ibelick',
+    label: 'Email',
+    link: `mailto:${EMAIL}`,
   },
   {
     label: 'LinkedIn',
-    link: 'https://www.linkedin.com/in/ibelick',
-  },
-  {
-    label: 'Instagram',
-    link: 'https://www.instagram.com/ibelick',
+    link: 'https://www.linkedin.com/in/mbasasishuba/',
   },
 ]
-
-export const EMAIL = 'your@email.com'

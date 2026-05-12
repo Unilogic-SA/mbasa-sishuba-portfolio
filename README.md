@@ -27,11 +27,11 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Portfolio setup notes
 
-This repository is the original Nim template from
-[ibelick/nim](https://github.com/ibelick/nim). The placeholder/template copy is
-intentionally still in place so the site can be adapted later without changing
-the initial design system, MDX blog setup, Tailwind configuration, or
-Motion-Primitives components.
+This repository is based on the original Nim template from
+[ibelick/nim](https://github.com/ibelick/nim). The site now contains Mbasa
+Sishuba's minimal Digital Project Manager profile while keeping the Nim visual
+system, MDX setup, Tailwind configuration, and Motion-Primitives components
+intact.
 
 ### Install dependencies
 
@@ -71,29 +71,29 @@ npx prettier --check .
 2. Import the repository in Vercel.
 3. Keep the default Vercel framework preset for Next.js.
 4. Use `npm ci` for install and `npm run build` for the build command.
-5. After a production domain is chosen, update the placeholder metadata in
-   `app/layout.tsx` and the placeholder site URL in `lib/constants.ts`.
+5. If the production domain changes, update `app/layout.tsx` and
+   `lib/constants.ts`.
 
 No analytics, CMS, database, email service, auth, or external API integration is
 configured yet.
 
 ### Where to edit content later
 
-- `app/data.ts` is the main content file for home page data: selected projects,
-  work experience, blog links, social links, and email.
+- `app/data.ts` is the main content file for selected project cards, project
+  cover media URLs, experience items, note links, contact links, and email.
 - `app/header.tsx` contains the displayed name and short role line.
-- `app/page.tsx` contains the current one-page section order: intro, selected
-  projects, work experience, blog, and connect. This can later map to Home,
-  Selected Work, Notes/Blog, and Contact.
-- `app/blog/*/page.mdx` contains MDX blog posts. Keep this structure to preserve
-  the blog/notes functionality.
+- `app/page.tsx` contains the home page intro copy and current section order:
+  intro, selected projects, work experience, notes, and connect.
+- `app/projects/*/page.mdx` contains selected project detail pages. The project
+  pages reuse the same detail layout as blog posts through `app/projects/layout.tsx`.
+- `app/blog/*/page.mdx` contains MDX notes. Keep this structure to preserve the
+  notes/blog functionality.
 - `mdx-components.tsx` defines shared MDX rendering helpers, including the
   current `Cover` component.
 - `app/layout.tsx` contains root metadata, fonts, theme provider setup, and the
   page shell.
 - `app/favicon.ico`, `app/robots.ts`, and `app/sitemap.ts` cover the basic SEO
-  files. They currently use placeholder Nim metadata and should be updated
-  before launch.
+  files.
 
 ## Contributing
 

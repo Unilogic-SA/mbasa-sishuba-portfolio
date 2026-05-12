@@ -11,19 +11,18 @@ export const viewport: Viewport = {
   themeColor: '#ffffff',
 }
 
-// Placeholder Nim metadata. Update this with the final site URL, title, and
-// description before launch.
+// Site metadata. Update this when the public domain or positioning changes.
 export const metadata: Metadata = {
-  metadataBase: new URL('https://nim-fawn.vercel.app/'),
+  metadataBase: new URL('https://mbasa-sishuba-portfolio.vercel.app/'),
   alternates: {
     canonical: '/',
   },
   title: {
-    default: 'Nim - Personal website template',
-    template: '%s | Nim',
+    default: 'Mbasa Sishuba',
+    template: '%s | Mbasa Sishuba',
   },
   description:
-    'Nim is a free and open-source personal website template built with Next.js 15, React 19 and Motion-Primitives.',
+    'Digital Project Manager focused on content production, campaign delivery and cross-functional project coordination.',
 }
 
 const geist = Geist({

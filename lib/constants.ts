@@ -1,3 +1,2 @@
-// Placeholder Nim URL used by robots/sitemap metadata.
-// Replace with the final production domain before launch.
-export const WEBSITE_URL = 'https://nim-fawn.vercel.app'
+// Production URL used by robots and sitemap metadata.
+export const WEBSITE_URL = 'https://mbasa-sishuba-portfolio.vercel.app'
