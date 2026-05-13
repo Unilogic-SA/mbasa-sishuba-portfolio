@@ -23,6 +23,20 @@ export const metadata: Metadata = {
   },
   description:
     'Digital Project Manager focused on content production, campaign delivery and cross-functional project coordination.',
+  openGraph: {
+    title: 'Mbasa Sishuba',
+    description:
+      'Digital Project Manager focused on content production, campaign delivery and cross-functional project coordination.',
+    url: '/',
+    siteName: 'Mbasa Sishuba',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Mbasa Sishuba',
+    description:
+      'Digital Project Manager focused on content production, campaign delivery and cross-functional project coordination.',
+  },
 }
 
 const geist = Geist({
