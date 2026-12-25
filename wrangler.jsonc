@@ -3,6 +3,9 @@
   "name": "mbasa-sishuba",
   "main": "src/index.tsx",
   "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  // Previews would share the live content, so keep them off.
+  "preview_urls": false,
   "build": {
     "command": "node scripts/build.mjs",
     "watch_dir": ["src", "client", "studio", "public"],
