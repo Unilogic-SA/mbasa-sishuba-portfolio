@@ -1,0 +1,39 @@
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-zinc-400);
+    outline-offset: 2px;
+  }
+}
+
+/* Theme switch: the pill's position comes from the attribute set in the head,
+   so it's right on first paint. */
+.theme-pill,
+.view-pill {
+  transition: translate 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+[data-theme='dark'] .theme-pill,
+[data-timeline] .view-pill {
+  translate: 1.75rem;
+}
+[data-theme='system'] .theme-pill {
+  translate: 3.5rem;
+}
+[data-theme='light'] [data-set-theme='light'],
+[data-theme='dark'] [data-set-theme='dark'],
+[data-theme='system'] [data-set-theme='system'],
+[aria-pressed='true'] {
+  color: var(--color-zinc-950);
+}
+.dark[data-theme='dark'] [data-set-theme='dark'],
+.dark[data-theme='system'] [data-set-theme='system'],
+.dark [aria-pressed='true'] {
+  color: var(--color-zinc-50);
+}

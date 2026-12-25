@@ -1,63 +1,51 @@
 # Mbasa Sishuba
 
-Minimal personal website for Mbasa Sishuba, a Digital Project Manager focused on content production, campaign delivery and cross-functional project coordination.
+Personal site of Mbasa Sishuba, Digital Project Manager. It runs on a single Cloudflare Worker and is edited in the browser at `/studio`.
 
-## Stack
+## Editing the site
 
-- Next.js 15
-- React 19
-- Tailwind CSS v4
-- MDX notes
-- Motion-based UI components
+Go to `/studio` and sign in. No code needed.
 
-## Install
+- **Page**: name, role, photo, introduction, and every section. Add, reorder, hide or delete sections.
+- **Notes**: write notes, add images, keep drafts.
+- **Settings**: search description, share image, site address, project tools, backups, password.
+- **History**: the last 30 published versions, any of which can be restored.
 
-Use npm because this project includes `package-lock.json`.
+Click anything in the preview to jump to its field. Drafts save by themselves. Nothing changes on the site until you press Publish, and a publish can take about a minute to reach everywhere.
+
+### Setting up or resetting the password
+
+1. In Cloudflare, open the `mbasa-sishuba` Worker, then Settings, then Variables and Secrets. Set the secret `SETUP_CODE` to a new long random value.
+2. Open `https://<your site>/studio#setup=<that value>` and choose a password.
+
+Each code works once.
+
+## Working on the code
 
 ```bash
-npm ci
+npm install
 ```
-
-## Run locally
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+The local editor is at `http://localhost:8787/studio#setup=local-setup` once `.dev.vars` contains `SETUP_CODE=local-setup`.
 
-## Build
+| Command          | What it does                             |
+| ---------------- | ---------------------------------------- |
+| `npm run dev`    | Local site and editor with local storage |
+| `npm run check`  | Build and type check                     |
+| `npm test`       | Tests for content, links and dates       |
+| `npm run deploy` | Deploy from your machine                 |
 
-```bash
-npm run build
-```
+Pushes to `main` deploy through Workers Builds.
 
-Optional checks:
+## How it fits together
 
-```bash
-npm run lint
-npx tsc --noEmit
-npx prettier --check .
-```
-
-## Deploy
-
-The production project is hosted on Vercel.
-
-```bash
-npx vercel@latest deploy --prod --yes
-```
-
-## Content Map
-
-- Header name and role: `app/header.tsx`
-- Home intro and section order: `app/page.tsx`
-- Experience items: `WORK_EXPERIENCE` in `app/data.ts`
-- Notes list: `BLOG_POSTS` in `app/data.ts`
-- Note pages: `app/blog/*/page.mdx`
-- Email and social links: `EMAIL` and `SOCIAL_LINKS` in `app/data.ts`
-- Metadata: `app/layout.tsx`
-- Production URL for robots and sitemap: `lib/constants.ts`
-- Favicon: `app/favicon.ico`
-
-No CMS, database, analytics, contact form or external API integration is configured.
+- `src/`: the Worker (Hono). Renders every page as HTML at the edge.
+- `src/content.ts`: the content model and the starting content.
+- `src/store.ts`: a Durable Object holding content, drafts, history and sign-in. Publishing copies content to KV, which is what visitors are served from.
+- `client/`: about 3 kB of script for the public site, inlined. The command menu loads on first use.
+- `studio/`: the editor (Preact). Visitors never download it.
+- `scripts/build.mjs`: compiles CSS and scripts. Wrangler runs it for you.

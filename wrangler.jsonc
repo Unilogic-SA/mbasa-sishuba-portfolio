@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mbasa-sishuba",
+  "main": "src/index.tsx",
+  "compatibility_date": "2026-12-17",
+  "build": {
+    "command": "node scripts/build.mjs",
+    "watch_dir": ["src", "client", "studio", "public"],
+  },
+  "assets": { "directory": "dist", "binding": "ASSETS" },
+  "kv_namespaces": [
+    { "binding": "CONTENT", "id": "045fdeb9fe364b45b352c63a2b7d3f6f" },
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "STUDIO", "class_name": "Studio" }],
+  },
+  "exports": {
+    "Studio": { "type": "durable-object", "storage": "sqlite" },
+  },
+  "observability": { "enabled": true },
+}

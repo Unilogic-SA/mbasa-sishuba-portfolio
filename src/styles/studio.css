@@ -1,0 +1,54 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import './base.css';
+@source '../../studio';
+@source '../index.tsx';
+
+@layer components {
+  .field {
+    display: block;
+    width: 100%;
+    border-radius: 0.625rem;
+    border: 1px solid var(--color-zinc-200);
+    background: #fff;
+    padding: 0.4375rem 0.6875rem;
+    transition: border-color 0.15s;
+  }
+  .field:hover {
+    border-color: var(--color-zinc-300);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-zinc-500);
+  }
+  .field::placeholder {
+    color: var(--color-zinc-500);
+  }
+  textarea.field {
+    field-sizing: content;
+    resize: vertical;
+  }
+  .dark .field {
+    border-color: var(--color-zinc-800);
+    background: var(--color-zinc-950);
+  }
+  .dark .field:hover {
+    border-color: var(--color-zinc-700);
+  }
+  .dark .field:focus {
+    border-color: var(--color-zinc-500);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .found {
+    animation: found 1.2s;
+  }
+}
+@keyframes found {
+  from {
+    background-color: var(--color-zinc-200);
+  }
+}

@@ -1,0 +1,44 @@
+@import './site.css';
+@plugin '@tailwindcss/typography';
+@source '../views';
+
+:root {
+  --sh-class: #2d5e9d;
+  --sh-identifier: #354150;
+  --sh-sign: #6b7280;
+  --sh-property: #0f766e;
+  --sh-entity: #92400e;
+  --sh-string: #15803d;
+  --sh-keyword: #7c3aed;
+  --sh-comment: #71717a;
+  --sh-jsxliterals: #2d5e9d;
+}
+.dark {
+  --sh-class: #7aa2f7;
+  --sh-identifier: #d4d4d8;
+  --sh-sign: #89ddff;
+  --sh-property: #73daca;
+  --sh-entity: #e0af68;
+  --sh-string: #9ece6a;
+  --sh-keyword: #bb9af7;
+  --sh-comment: #8089b3;
+  --sh-jsxliterals: #7aa2f7;
+}
+.prose pre {
+  border-radius: 1rem;
+  background: var(--color-zinc-50);
+  border: 1px solid var(--color-zinc-200);
+}
+.dark .prose pre {
+  background: var(--color-zinc-900);
+  border-color: var(--color-zinc-800);
+}
+.figure {
+  display: block;
+}
+.caption {
+  display: block;
+  margin-top: -1rem;
+  text-align: center;
+  font-size: 0.875rem;
+}

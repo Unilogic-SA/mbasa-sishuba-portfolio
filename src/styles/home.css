@@ -1,0 +1,6 @@
+@import './site.css';
+/* Typography styles are only needed on note pages, so they live in note.css. */
+@source '../views/home.tsx';
+@source '../views/page.tsx';
+@source '../views/icons.tsx';
+@source '../views/note.tsx';
