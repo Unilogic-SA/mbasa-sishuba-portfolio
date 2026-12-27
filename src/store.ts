@@ -1,15 +1,13 @@
 import { DurableObject } from 'cloudflare:workers'
+import { nextAttempt, visitorOf, type Attempts } from './attempts'
 import { DEFAULT_CONTENT, normalize, type Content } from './content'
 
 export type Published = { rev: number; at: number; content: Content }
 type Revision = { rev: number; at: number }
 type Auth = { salt: string; keyHash: string }
-type Attempts = { count: number; until: number }
 
 const KEEP_REVISIONS = 30
 const SESSION_MS = 30 * 24 * 60 * 60 * 1000
-const MAX_ATTEMPTS = 8
-const LOCK_MS = 15 * 60 * 1000
 
 const hex = (bytes: ArrayBuffer | Uint8Array) =>
   Array.from(new Uint8Array(bytes), (b) =>
@@ -42,29 +40,25 @@ export class Studio extends DurableObject<Env> {
   }
 
   async setup(code: string, salt: string, key: string, ip: string) {
-    if (this.locked(ip)) return { error: 'locked' as const }
+    if (!this.attempt(ip)) return { error: 'locked' as const }
     const expected = this.env.SETUP_CODE
     const used = this.kv.get<string>('usedCode')
     const ok =
       !!expected &&
       (await matches(code, expected)) &&
       used !== (await sha256(expected))
-    if (!ok) {
-      this.fail(ip)
-      return { error: 'code' as const }
-    }
+    if (!ok) return { error: 'code' as const }
     this.kv.put('usedCode', await sha256(expected))
+    this.kv.delete(`attempts:${visitorOf(ip)}`)
     return { token: await this.setPassword(salt, key) }
   }
 
   async login(key: string, ip: string) {
-    if (this.locked(ip)) return { error: 'locked' as const }
+    if (!this.attempt(ip)) return { error: 'locked' as const }
     const auth = this.kv.get<Auth>('auth')
-    if (!auth || !(await matches(await sha256(key), auth.keyHash))) {
-      this.fail(ip)
+    if (!auth || !(await matches(await sha256(key), auth.keyHash)))
       return { error: 'password' as const }
-    }
-    this.kv.delete(`attempts:${ip}`)
+    this.kv.delete(`attempts:${visitorOf(ip)}`)
     return { token: await this.startSession() }
   }
 
@@ -103,19 +97,20 @@ export class Studio extends DurableObject<Env> {
     return value
   }
 
-  private locked(ip: string) {
-    const a = this.kv.get<Attempts>(`attempts:${ip}`)
-    return !!a && a.count >= MAX_ATTEMPTS && a.until > Date.now()
-  }
-
-  private fail(ip: string) {
+  /**
+   * Counts an attempt and says whether it may go ahead. Called before the
+   * secret is checked, and deliberately not async.
+   */
+  private attempt(ip: string) {
     const now = Date.now()
     for (const [name, a] of [
       ...this.kv.list<Attempts>({ prefix: 'attempts:' }),
     ])
       if (a.until < now) this.kv.delete(name)
-    const count = (this.kv.get<Attempts>(`attempts:${ip}`)?.count ?? 0) + 1
-    this.kv.put<Attempts>(`attempts:${ip}`, { count, until: now + LOCK_MS })
+    const name = `attempts:${visitorOf(ip)}`
+    const next = nextAttempt(this.kv.get<Attempts>(name), now)
+    if (next) this.kv.put<Attempts>(name, next)
+    return !!next
   }
 
   // Content
