@@ -43,8 +43,10 @@ const csp = (extra: Record<string, string> = {}) =>
 app.use(async (c, next) => {
   await next()
   const h = c.res.headers
+  h.set('Strict-Transport-Security', 'max-age=31536000')
   h.set('X-Content-Type-Options', 'nosniff')
   h.set('Referrer-Policy', 'strict-origin-when-cross-origin')
+  h.set('Cross-Origin-Opener-Policy', 'same-origin')
   h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
   if (!h.has('Content-Security-Policy')) h.set('Content-Security-Policy', csp())
   if (c.req.path.startsWith('/studio')) {
